@@ -82,3 +82,12 @@ terraform apply
     *   `generate_synthetic_data.py`
     *   `process_billion_rows.py`
     *   `create_gold_aggregates.py`
+
+## 3. Visualization Results
+Here is a view of the final Power BI Dashboard visualizing the 1 Billion records:
+
+![1 Billion Row Dashboard](images/dashboard_screenshot.png)
+
+*   **Left:** Credit Score distribution by Age Group.
+*   **Right:** User density heatmap across the USA.
+
