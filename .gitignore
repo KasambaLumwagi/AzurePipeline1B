@@ -28,6 +28,7 @@ MANIFEST
 
 # Terraform
 .terraform/
+key.txt
 *.tfstate
 *.tfstate.backup
 *.tfvars

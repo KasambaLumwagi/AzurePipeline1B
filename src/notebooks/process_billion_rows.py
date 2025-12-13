@@ -9,8 +9,24 @@ from delta.tables import *
 spark = SparkSession.builder.appName("BillionPeopleProcessor").getOrCreate()
 
 # Paths (Update these with your real storage account)
-STORAGE_ACCOUNT = "your_storage_account"
-CONTAINER = "data"
+# Paths
+try:
+    dbutils.widgets.text("storage_account", "data1bsa3qee6k")
+    dbutils.widgets.text("container", "datalake")
+    STORAGE_ACCOUNT = dbutils.widgets.get("storage_account")
+    CONTAINER = dbutils.widgets.get("container")
+except:
+    STORAGE_ACCOUNT = "data1bsa3qee6k"
+    CONTAINER = "datalake"
+
+# Temporary Hardcoded Key for Debugging (DO NOT COMMIT ACTUAL KEYS)
+# ACCESS_KEY = "paste_key_here_for_local_debugging"
+ACCESS_KEY = dbutils.secrets.get(scope="mysecrets", key="adls-key") if "dbutils" in locals() else "YOUR_ACCESS_KEY_HERE"
+
+spark.conf.set(f"fs.azure.account.auth.type.{STORAGE_ACCOUNT}.dfs.core.windows.net", "SharedKey")
+spark.conf.set(f"fs.azure.account.key.{STORAGE_ACCOUNT}.dfs.core.windows.net", ACCESS_KEY)
+spark.conf.set(f"fs.azure.account.key.{STORAGE_ACCOUNT}.blob.core.windows.net", ACCESS_KEY)
+
 BRONZE_PATH = f"abfss://{CONTAINER}@{STORAGE_ACCOUNT}.dfs.core.windows.net/bronze/raw_people"
 SILVER_PATH = f"abfss://{CONTAINER}@{STORAGE_ACCOUNT}.dfs.core.windows.net/silver/individuals"
 
